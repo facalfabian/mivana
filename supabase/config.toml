@@ -1,0 +1,51 @@
+# Supabase lokale Konfiguration
+project_id = "baby-food"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+# Seeding aus: `supabase db reset` legt KEINE Demo-Daten an (sauberer Start).
+# Zum Wiederaktivieren der Demo-Daten: enabled = true setzen.
+[db.seed]
+enabled = false
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+# Analytics (Logflare/Vector) lokal aus: benötigt den Docker-Socket, was unter
+# Colima Probleme macht und für die Entwicklung nicht erforderlich ist.
+[analytics]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://localhost:3000/passwort-neu"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.notifications-dispatch]
+verify_jwt = false
